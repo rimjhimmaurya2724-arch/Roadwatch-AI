@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RoadWatch AI | Better Roads, Safer Communities</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f4f8ff;
+            color: #10233f;
+        }
+
+        /* NAVBAR */
+        nav {
+            min-height: 75px;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #0866cc;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul a {
+            text-decoration: none;
+            color: #172b4d;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul a:hover {
+            color: #0878ed;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 570px;
+            padding: 90px 10%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(120deg, #071c3b, #0878ed);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border: 2px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            top: -130px;
+            right: -80px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 2px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            bottom: -120px;
+            left: -70px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 1s ease;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            color: #a9e7ff;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        .hero h1 span {
+            color: #70e1ff;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #e4efff;
+            max-width: 720px;
+            margin: 0 auto 35px;
+        }
+
+        .primary-button {
+            display: inline-block;
+            background: #ffffff;
+            color: #0759b5;
+            padding: 16px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .primary-button:hover {
+            background: #70e1ff;
+            color: #06254c;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* FEATURES SECTION */
+        .features {
+            padding: 85px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            color: #102d54;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #52647c;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 50px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            padding: 40px 28px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+            transition: 0.3s;
+            border-bottom: 4px solid #0878ed;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        .feature-icon {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #0866cc;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .feature-card p {
+            color: #52647c;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* AI SECTION */
+        .ai-section {
+            background: #071c3b;
+            padding: 75px 8%;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .ai-section h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .ai-section p {
+            color: #d7e6ff;
+            line-height: 1.8;
+            max-width: 750px;
+            margin: auto;
+            font-size: 16px;
+        }
+
+        .ai-tags {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .ai-tags span {
+            padding: 13px 22px;
+            border: 1px solid #70e1ff;
+            border-radius: 25px;
+            color: #ffffff;
+            background: rgba(255,255,255,0.08);
+            transition: 0.3s;
+        }
+
+        .ai-tags span:hover {
+            background: #70e1ff;
+            color: #071c3b;
+        }
+
+        /* CALL TO ACTION */
+        .cta {
+            padding: 65px 8%;
+            text-align: center;
+            background: #e5f1ff;
+        }
+
+        .cta h2 {
+            color: #102d54;
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .cta p {
+            color: #52647c;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 14px 28px;
+            background: #0866cc;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #064b96;
+            transform: translateY(-4px);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #041329;
+            color: #ffffff;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        /* ANIMATION */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media(max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 75px 6%;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title,
+            .ai-section h2 {
+                font-size: 29px;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .hero h1 {
+                font-size: 33px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+
+        <div class="logo">RoadWatch AI</div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/submit">Report Problem</a></li>
+            <li><a href="/admin">Admin Dashboard</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                AI POWERED ROAD MONITORING
+            </span>
+
+            <h1>
+                Better Roads.<br>
+                <span>Safer Communities.</span>
+            </h1>
+
+            <p>
+                Report road problems, identify critical issues
+                and help build safer communities through
+                intelligent AI-powered complaint management.
+            </p>
+
+            <a href="/submit" class="primary-button">
+                Report a Problem →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+
+        <h2 class="section-title">
+            How RoadWatch Works
+        </h2>
+
+        <p class="section-description">
+            A smarter way to report, monitor and resolve road problems.
+        </p>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📍</div>
+
+                <h3>Report Issues</h3>
+
+                <p>
+                    Report potholes, damaged roads, garbage
+                    and other road-related problems with
+                    location details.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🤖</div>
+
+                <h3>AI Detection</h3>
+
+                <p>
+                    AI helps identify complaint categories,
+                    suggest priority and detect possible
+                    duplicate reports.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🚧</div>
+
+                <h3>Track Progress</h3>
+
+                <p>
+                    Monitor complaint status and see how
+                    reported road problems are being addressed.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AI SECTION -->
+    <section class="ai-section">
+
+        <h2>Making Roads Smarter with AI</h2>
+
+        <p>
+            RoadWatch AI combines machine learning and
+            location-based reporting to support smarter
+            road issue management. It helps organize
+            complaints and makes monitoring easier.
+        </p>
+
+        <div class="ai-tags">
+
+            <span>AI Category Prediction</span>
+
+            <span>Priority Prediction</span>
+
+            <span>Duplicate Detection</span>
+
+            <span>Location Mapping</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="cta">
+
+        <h2>See a Road Problem?</h2>
+
+        <p>
+            Your report can help make roads safer for everyone.
+            Report an issue and contribute to better infrastructure.
+        </p>
+
+        <a href="/submit" class="cta-button">
+            Submit Your Complaint →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 RoadWatch AI | Building Better Roads Together
+        </p>
+
+    </footer>
+
+</body>
+</html>
+
+

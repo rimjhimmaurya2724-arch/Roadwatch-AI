@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Issue | RoadWatch AI</title>
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f1f5fb;
+            color: #172b4d;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            color: #0756b3;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #0756b3;
+            font-weight: 600;
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            background: linear-gradient(120deg, #071c3b, #0878ed);
+            color: white;
+            padding: 55px 8%;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            color: #e5efff;
+            line-height: 1.7;
+        }
+
+        /* MAIN LAYOUT */
+
+        .main-container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.5fr 0.8fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .form-card,
+        .side-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(20,50,90,0.07);
+        }
+
+        .form-card h2 {
+            color: #102b50;
+            margin-bottom: 8px;
+        }
+
+        .subheading {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* FORM */
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #263b59;
+            margin-bottom: 9px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1.5px solid #dce5f0;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            color: #172b4d;
+            background: #fbfdff;
+            transition: 0.25s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #0878ed;
+            box-shadow: 0 0 0 3px rgba(8,120,237,0.1);
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 130px;
+            line-height: 1.6;
+        }
+
+        .counter {
+            text-align: right;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        /* MAP */
+
+        #map {
+            height: 280px;
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid #dce5f0;
+            z-index: 1;
+        }
+
+        .map-info {
+            color: #64748b;
+            font-size: 13px;
+            margin: 9px 0 12px;
+        }
+
+        .location-btn {
+            background: #e8f2ff;
+            color: #0756b3;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .location-btn:hover {
+            background: #d4e7ff;
+            transform: translateY(-2px);
+        }
+
+        .location-status {
+            color: #0878ed;
+            font-size: 13px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* SUBMIT BUTTON */
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(120deg, #0756b3, #0878ed);
+            color: white;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 20px rgba(8,120,237,0.25);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: wait;
+            transform: none;
+        }
+
+        /* SIDE PANEL */
+
+        .side-card h3 {
+            color: #102b50;
+            margin-bottom: 20px;
+        }
+
+        .side-feature {
+            display: flex;
+            gap: 13px;
+            padding: 15px 0;
+            border-bottom: 1px solid #edf1f7;
+        }
+
+        .side-icon {
+            font-size: 24px;
+        }
+
+        .side-feature h4 {
+            color: #0756b3;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .side-feature p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* PREVIEW */
+
+        .preview {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f0f6ff;
+            border-radius: 12px;
+            border: 1px solid #d9eaff;
+        }
+
+        .preview h4 {
+            color: #0756b3;
+            margin-bottom: 12px;
+        }
+
+        .preview p {
+            color: #52657e;
+            font-size: 13px;
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        /* ALERTS */
+
+        .success {
+            background: #e7f8ed;
+            border: 1px solid #a7e3ba;
+            color: #176b35;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .warning {
+            background: #fff5d9;
+            border: 1px solid #e8cc72;
+            color: #775500;
+            padding: 17px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .warning h3 {
+            margin-bottom: 10px;
+        }
+
+        .warning p {
+            font-size: 14px;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #071c3b;
+            color: #d3e4fa;
+            text-align: center;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 800px) {
+
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .form-card,
+            .side-card {
+                padding: 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+        <div class="logo">🚧 RoadWatch AI</div>
+        <a href="/">← Back to Home</a>
+    </nav>
+
+
+    <!-- HEADER -->
+
+    <section class="page-header">
+
+        <h1>Report a Road Problem</h1>
+
+        <p>
+            Help us identify road issues and make communities safer.
+            Your report makes a difference!
+        </p>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-container">
+
+        <div class="form-card">
+
+            {% if success %}
+                <div class="success">
+                    <strong>✓ Complaint submitted successfully!</strong>
+                    <p>Your complaint has been recorded in RoadWatch AI.</p>
+                </div>
+            {% endif %}
+
+
+            {% if duplicate_id %}
+                <div class="warning">
+
+                    <h3>⚠ Possible Duplicate Complaint Found</h3>
+
+                    <p>
+                        A similar complaint already exists in the system.
+                    </p>
+
+                    <p>
+                        <strong>Existing Complaint ID:</strong>
+                        {{ duplicate_id }}
+                    </p>
+
+                    <p>
+                        <strong>Similarity:</strong>
+                        {{ similarity }}%
+                    </p>
+
+                    <p>
+                        This is an experimental similarity check.
+                        Please review the information carefully.
+                    </p>
+
+                </div>
+            {% endif %}
+
+
+            <h2>Complaint Details</h2>
+
+            <p class="subheading">
+                Fill in the information below to report an issue.
+            </p>
+
+
+            <form action="/submit" method="POST" id="complaintForm">
+
+                <div class="form-group">
+
+                    <label>Complaint Title</label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        id="title"
+                        placeholder="Example: Large pothole near main road"
+                        required
+                        maxlength="100"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Location Name</label>
+
+                    <input
+                        type="text"
+                        name="location"
+                        id="location"
+                        placeholder="Example: Pari Chowk, Greater Noida"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Describe the Road Problem</label>
+
+                    <textarea
+                        name="description"
+                        id="description"
+                        placeholder="Describe the problem in detail..."
+                        required
+                        maxlength="1000"
+                    ></textarea>
+
+                    <div class="counter">
+                        <span id="charCount">0</span>/1000 characters
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Select Complaint Location</label>
+
+                    <p class="map-info">
+                        Click anywhere on the map to select the exact location.
+                    </p>
+
+                    <div id="map"></div>
+
+                    <button
+                        type="button"
+                        class="location-btn"
+                        onclick="getCurrentLocation()"
+                    >
+                        📍 Use My Current Location
+                    </button>
+
+                    <p class="location-status" id="locationStatus">
+                        No location selected yet.
+                    </p>
+
+                    <input type="hidden" name="latitude" id="latitude">
+                    <input type="hidden" name="longitude" id="longitude">
+
+                </div>
+
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Submit Complaint →
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- SIDE PANEL -->
+
+        <div class="side-card">
+
+            <h3>🤖 How AI Helps</h3>
+
+            <div class="side-feature">
+
+                <div class="side-icon">🧠</div>
+
+                <div>
+                    <h4>Category Prediction</h4>
+                    <p>
+                        AI suggests a category based on your complaint description.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="side-feature">
+
+                <div class="side-icon">⚡</div>
+
+                <div>
+                    <h4>Priority Prediction</h4>
+                    <p>
+                        AI provides an experimental priority suggestion.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="side-feature">
+
+                <div class="side-icon">🔍</div>
+
+                <div>
+                    <h4>Duplicate Detection</h4>
+                    <p>
+                        Checks whether a similar complaint may already exist.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- LIVE PREVIEW -->
+
+            <div class="preview">
+
+                <h4>📋 Live Complaint Preview</h4>
+
+                <p>
+                    <strong>Title:</strong>
+                    <span id="previewTitle">Not entered yet</span>
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    <span id="previewLocation">Not selected yet</span>
+                </p>
+
+                <p>
+                    <strong>Description:</strong>
+                    <span id="previewDescription">Not entered yet</span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 RoadWatch AI | Building Safer Roads Together
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+
+        // MAP INITIALIZATION
+
+        var map = L.map('map').setView(
+            [28.4744, 77.5040], 13
+        );
+
+        L.tileLayer(
+            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {
+                attribution: '© OpenStreetMap contributors'
+            }
+        ).addTo(map);
+
+        var marker;
+
+
+        // LOCATION SELECTION
+
+        function setLocation(lat, lng) {
+
+            document.getElementById('latitude').value = lat;
+            document.getElementById('longitude').value = lng;
+
+            if (marker) {
+                map.removeLayer(marker);
+            }
+
+            marker = L.marker([lat, lng]).addTo(map);
+
+            marker.bindPopup(
+                "📍 Selected Complaint Location"
+            ).openPopup();
+
+            document.getElementById('locationStatus').textContent =
+                "✓ Location selected: " +
+                lat.toFixed(5) + ", " + lng.toFixed(5);
+
+        }
+
+
+        map.on('click', function(e) {
+
+            setLocation(
+                e.latlng.lat,
+                e.latlng.lng
+            );
+
+        });
+
+
+        // GPS LOCATION
+
+        function getCurrentLocation() {
+
+            const status =
+                document.getElementById('locationStatus');
+
+            if (!navigator.geolocation) {
+
+                status.textContent =
+                    "Geolocation is not supported by your browser.";
+
+                return;
+
+            }
+
+            status.textContent =
+                "Getting your current location...";
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+
+                    map.setView([lat, lng], 16);
+
+                    setLocation(lat, lng);
+
+                },
+
+                function(error) {
+
+                    status.textContent =
+                        "Unable to get location. Please select it on the map.";
+
+                }
+
+            );
+
+        }
+
+
+        // CHARACTER COUNTER
+
+        const description =
+            document.getElementById('description');
+
+        description.addEventListener('input', function() {
+
+            document.getElementById('charCount').textContent =
+                this.value.length;
+
+            document.getElementById('previewDescription').textContent =
+                this.value || "Not entered yet";
+
+        });
+
+
+        // LIVE PREVIEW
+
+        document.getElementById('title')
+        .addEventListener('input', function() {
+
+            document.getElementById('previewTitle').textContent =
+                this.value || "Not entered yet";
+
+        });
+
+
+        document.getElementById('location')
+        .addEventListener('input', function() {
+
+            document.getElementById('previewLocation').textContent =
+                this.value || "Not entered yet";
+
+        });
+
+
+        // FORM VALIDATION AND LOADING STATE
+
+        document.getElementById('complaintForm')
+        .addEventListener('submit', function(event) {
+
+            const latitude =
+                document.getElementById('latitude').value;
+
+            const longitude =
+                document.getElementById('longitude').value;
+
+            if (!latitude || !longitude) {
+
+                event.preventDefault();
+
+                alert("Please select a location on the map.");
+
+                return;
+
+            }
+
+            const button =
+                document.getElementById('submitBtn');
+
+            button.textContent = "Submitting Complaint...";
+
+            button.disabled = true;
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+
